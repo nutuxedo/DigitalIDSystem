@@ -1,3 +1,5 @@
+# qr generation program
+
 import base64
 import json
 import os

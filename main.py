@@ -14,7 +14,19 @@ from sheets import load_id_lists
 
 GENERATED_QR_PATH = Path("generated_qr_images")
 
-EXIT_TYPOS = {"exis", "exix", "exid", "exir", "exitt", "wxit", "rxit", "dxit", "efit"}
+EXIT_TYPOS = {
+    "exis", 
+    "exix", 
+    "exid", 
+    "exir", 
+    "exitt", 
+    "wxit", 
+    "rxit", 
+    "dxit", 
+    "efit",
+    "exiz",
+    }
+
 
 EVENT_CONFIG_FILE = Path("event_config.json")
 verifier_process = None
@@ -334,7 +346,7 @@ def show_menu():
     with open("VERSION.txt", "r", encoding="utf-8") as file:
         version = file.read()
 
-    print("DigitalIDSystem (placeholder)")
+    print("\nDigitalIDSystem (placeholder)")
     print(version)
     print("\n========================================")
     print("\nCurrent event details")
@@ -352,11 +364,10 @@ def show_menu():
 
 # program initialization
 def main():
-    # Keep the application running until the user chooses to exit.
+    # menu loop
     while True:
-        print()
         show_menu()
-        choice = input("Choose an option: ").strip()
+        choice = input("\nChoose an option: ").strip()
 
         if choice == "1":
             id_lookup()
@@ -374,7 +385,7 @@ def main():
         elif choice in EXIT_TYPOS:
             print("Did you mean exit?")
         elif choice in ("6", "exit"):
-            print("Exiting program.")
+            print("\nExiting program.\n")
             raise SystemExit
         else:
             print("Invalid option.")
