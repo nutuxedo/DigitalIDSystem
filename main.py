@@ -13,7 +13,6 @@ import qr_generator
 from sheets import load_id_lists
 
 GENERATED_QR_PATH = Path("generated_qr_images")
-
 EXIT_TYPOS = {
     "exis", 
     "exix", 
@@ -26,12 +25,10 @@ EXIT_TYPOS = {
     "efit",
     "exiz",
     }
-
-
 EVENT_CONFIG_FILE = Path("event_config.json")
-verifier_process = None
 VERIFIER_HOST = "127.0.0.1"
 VERIFIER_PORT = 5000
+verifier_process = None
 
 
 def get_expiry_date(current_value=None):

@@ -84,3 +84,4 @@ Track this milestone on the [Kanban board](https://github.com/users/nutuxedo/pro
 - [ ] Store less personal information in QR codes. (Opaque QRs) ([#11](https://github.com/nutuxedo/DigitalIDSystem/issues/11))
 - [ ] **Very low priority:** Choose a final software name from [SOFTWARE_NAME_IDEAS.md](./SOFTWARE_NAME_IDEAS.md). ([#20](https://github.com/nutuxedo/DigitalIDSystem/issues/20))
 - [ ] Start implementing automated tests with `pytest` [#17](https://github.com/nutuxedo/DigitalIDSystem/issues/17)
+- [ ] Make Google Sheets spreadsheet ID not an environment variable. [#26](https://github.com/nutuxedo/DigitalIDSystem/issues/26)
