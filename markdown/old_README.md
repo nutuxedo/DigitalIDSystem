@@ -1,5 +1,7 @@
 # Digital ID System
 
+ARCHIVED, refer to the current README, this will be removed soon.
+
 Work in progress: a Google Sheets-based digital ID system with a Python command-line interface.
 
 > **Note:** This project and its documentation are AI-assisted, but are not 100% AI-generated. The code, ideas, and final changes are reviewed and directed by the developer.
