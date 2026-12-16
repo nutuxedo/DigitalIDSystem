@@ -14,7 +14,6 @@
 
 > [!WARNING]
 > This is a working prototype, changes in development will occur rapidly and may not reflect the final system.
-> This README is still being rewritten. Refer to old_README.md for setup instructions
 
 ## Ethical Disclaimer
 
@@ -69,14 +68,7 @@
 
 ## Dependencies
 
-* gspread v6.0 or later
-* google-auth v2.0 or later
-* google-auth-oauthlib v1.0 or later
-* qrcode v8.2 or later
-* Pillow v13 or later
-* cryptography v50.0.2 or later
-* opencv-python v4.10 or later
-* Flask v3.1.3 or later
+**_Refer to requirements.txt_**
 
 Install the dependencies:
 
@@ -91,12 +83,61 @@ python -m pip install -r requirements.txt
 > [!IMPORTANT]
 > Make sure you have a Google Cloud account available, this will not incur any credits or payments for using the OAuth session.
 
-1. On Google Cloud, create a new project and enable **Google Sheets API**.
-2. Configure the OAuth consent screen through **API & Services > OAuth consent screen**.
-3. Ensure it is set to External.
-4. Google account should be set as test user and request the Sheets scope as read-only
-5. Ensure the Google account has **Viewer** access to your spreadsheet.
-6. Copy the spreadsheet Id from the URL:
-   * Example: `https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit/...`
-7. Install Python dependencies.
-8. S
+1. In Google Cloud, create a project and enable the **Google Sheets API**.
+2. Configure the OAuth consent screen under **APIs & Services > OAuth consent
+   screen**. Choose **External**, add your Google account as a test user, and
+   request the read-only Google Sheets scope.
+3. Under **APIs & Services > Credentials**, create an OAuth client ID for a
+   **Desktop app**. Download its JSON file and save it in the project root as
+   `oauth_client.json`. This file is ignored by Git; do not commit or share it.
+4. Make sure the Google account used for OAuth has at least **Viewer** access to
+   the spreadsheet.
+5. Copy the spreadsheet ID from its URL:
+   `https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit`.
+6. Install the Python dependencies as described above.
+7. Set `GOOGLE_SHEET_ID` to the spreadsheet ID.
+
+   Linux/macOS:
+
+   ```bash
+   export GOOGLE_SHEET_ID="your-spreadsheet-id"
+   ```
+
+   Windows (PowerShell):
+
+   ```powershell
+   $env:GOOGLE_SHEET_ID = "your-spreadsheet-id"
+   ```
+
+8. If the worksheet is not named `Form Responses 1`, set
+   `GOOGLE_WORKSHEET_NAME` to its name before starting the app.
+
+   Linux/macOS:
+
+   ```bash
+   export GOOGLE_WORKSHEET_NAME="Responses"
+   ```
+
+   Windows (PowerShell):
+
+   ```powershell
+   $env:GOOGLE_WORKSHEET_NAME = "Responses"
+   ```
+
+9. From the project root, start the CLI:
+
+   ```bash
+   python main.py
+   ```
+
+On the first run, the app opens a browser for Google sign-in and consent. It
+saves the authorization token in `token.json` for later runs; this file is
+ignored by Git and should not be shared.
+
+The worksheet must contain headers matching these fields: `ID`, `Last Name`,
+`First Name`, `Role`, `Sub-role`, `Headshot`, `Band Name`, `Status`, `Timestamp`,
+and `Email Address`. Header matching ignores capitalization and extra spaces,
+and accepts common aliases. Each row after the header represents one ID record.
+
+The CLI can also start the local phone verifier. For details on using it, see
+[QR verification](#qr-verification).
