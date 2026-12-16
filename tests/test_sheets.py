@@ -1,6 +1,14 @@
 # test for sheets.py
 # pytest assert
-from sheets import _find_columns, _normalize_column_name
+import json
+
+import pytest
+
+from sheets import (
+    _find_columns,
+    _load_spreadsheet_id,
+    _normalize_column_name,
+)
 
 
 def test_student_id():
@@ -48,3 +56,28 @@ def test_find_columns():
         "email": "email add",
     }
     assert actual == expected
+
+
+def test_load_spreadsheet_id_from_config(tmp_path):
+    config_file = tmp_path / "sheets_config.json"
+    config_file.write_text(
+        json.dumps({"spreadsheet_id": "  example-id  "}),
+        encoding="utf-8",
+    )
+
+    assert _load_spreadsheet_id(config_file) == "example-id"
+
+
+def test_load_spreadsheet_id_requires_config(tmp_path):
+    config_file = tmp_path / "missing.json"
+
+    with pytest.raises(RuntimeError, match="config file not found"):
+        _load_spreadsheet_id(config_file)
+
+
+def test_load_spreadsheet_id_rejects_missing_value(tmp_path):
+    config_file = tmp_path / "sheets_config.json"
+    config_file.write_text("{}", encoding="utf-8")
+
+    with pytest.raises(RuntimeError, match="non-empty 'spreadsheet_id'"):
+        _load_spreadsheet_id(config_file)

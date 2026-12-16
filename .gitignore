@@ -7,6 +7,7 @@ credentials.json
 oauth_client.json
 token.json
 event_config.json
+sheets_config.json
 .ruff_cache/
 generated_qr_images/
 signing_private_key.pem

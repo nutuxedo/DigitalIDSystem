@@ -38,25 +38,26 @@ Work in progress: a Google Sheets-based digital ID system with a Python command-
    access to the spreadsheet.
 5. Copy the spreadsheet ID from its URL:
    `https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit`.
-6. Install the Python dependencies:
+6. Copy `sheets_config.example.json` to `sheets_config.json` in the project
+   root, then replace the placeholder with your spreadsheet ID:
+
+   ```json
+   {
+     "spreadsheet_id": "your-spreadsheet-id"
+   }
+   ```
+
+   `sheets_config.json` is ignored by Git so your local sheet configuration
+   is not added to commits.
+7. Install the Python dependencies:
 
    ```bash
    python -m pip install -r requirements.txt
    ```
 
-7. Set the spreadsheet ID before running.
-
-   Linux/macOS example:
+8. Run the program:
 
    ```bash
-   export GOOGLE_SHEET_ID="your-spreadsheet-id"
-   python main.py
-   ```
-
-   PowerShell example:
-
-   ```powershell
-   $env:GOOGLE_SHEET_ID = "your-spreadsheet-id"
    python main.py
    ```
 

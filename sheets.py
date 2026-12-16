@@ -1,10 +1,13 @@
 # Google Sheets lookup functionality
 
+import json
 import os
 from pathlib import Path
 
 DEFAULT_OAUTH_CLIENT_FILE = "oauth_client.json"
 DEFAULT_OAUTH_TOKEN_FILE = "token.json"
+DEFAULT_SHEETS_CONFIG_FILE = "sheets_config.json"
+SHEETS_CONFIG_EXAMPLE_FILE = "sheets_config.example.json"
 DEFAULT_WORKSHEET_NAME = "Form Responses 1"
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
 
@@ -96,16 +99,49 @@ def _find_columns(headers):
     return columns
 
 
+def _load_spreadsheet_id(config_file=DEFAULT_SHEETS_CONFIG_FILE):
+    config_path = Path(config_file)
+    try:
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+    except FileNotFoundError as error:
+        raise RuntimeError(
+            f"Google Sheets config file not found at '{config_path}'. Copy "
+            f"'{SHEETS_CONFIG_EXAMPLE_FILE}' to '{DEFAULT_SHEETS_CONFIG_FILE}' "
+            "and set 'spreadsheet_id'."
+        ) from error
+    except json.JSONDecodeError as error:
+        raise RuntimeError(
+            f"Google Sheets config file '{config_path}' must contain valid JSON."
+        ) from error
+    except OSError as error:
+        raise RuntimeError(
+            f"Could not read Google Sheets config file '{config_path}'."
+        ) from error
+
+    if not isinstance(config, dict):
+        raise RuntimeError(
+            f"Google Sheets config file '{config_path}' must contain a JSON object."
+        )
+
+    spreadsheet_id = config.get("spreadsheet_id")
+    if not isinstance(spreadsheet_id, str) or not spreadsheet_id.strip():
+        raise RuntimeError(
+            f"Google Sheets config file '{config_path}' must set a non-empty "
+            "'spreadsheet_id'."
+        )
+
+    return spreadsheet_id.strip()
+
+
 def load_id_lists():
     """Read ID records from the Google Form response worksheet."""
-    # Allow deployment-specific files and worksheet names through environment variables.
+    # Keep OAuth files and worksheet selection configurable for deployments.
     oauth_client_file = Path(
         os.getenv("GOOGLE_OAUTH_CLIENT_FILE", DEFAULT_OAUTH_CLIENT_FILE)
     )
     oauth_token_file = Path(
         os.getenv("GOOGLE_OAUTH_TOKEN_FILE", DEFAULT_OAUTH_TOKEN_FILE)
     )
-    spreadsheet_id = os.getenv("GOOGLE_SHEET_ID")
     worksheet_name = os.getenv("GOOGLE_WORKSHEET_NAME", DEFAULT_WORKSHEET_NAME)
 
     if not oauth_client_file.is_file():
@@ -114,11 +150,7 @@ def load_id_lists():
             "Download a Desktop OAuth client JSON file and save it as "
             f"'{DEFAULT_OAUTH_CLIENT_FILE}', or set GOOGLE_OAUTH_CLIENT_FILE."
         )
-    if not spreadsheet_id:
-        raise RuntimeError(
-            "GOOGLE_SHEET_ID is not set. Use the ID between /d/ and /edit "
-            "in the Google Sheet URL."
-        )
+    spreadsheet_id = _load_spreadsheet_id()
 
     # Import Google libraries only when this feature is used.
     try:

@@ -91,4 +91,5 @@ python -m pip install -r requirements.txt
 > [!IMPORTANT]
 > Make sure you have a Google Cloud account available, this will not incur any credits or payments for using the OAuth session.
 
-Found at markdown/old_README.md
+See [the Google Sheets setup guide](markdown/old_README.md), including how to
+configure the local `sheets_config.json` file.
