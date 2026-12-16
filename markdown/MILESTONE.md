@@ -69,7 +69,7 @@ Also check [FEEDBACK_TESTS.md](./FEEDBACK_TESTS.md) for additional information.
 - [x] Check current revocation status. ([#7](https://github.com/nutuxedo/DigitalIDSystem/issues/7))
 - [x] Handle malformed QR data safely. ([#6](https://github.com/nutuxedo/DigitalIDSystem/issues/6))
 - [x] Detect public/private key mismatches. ([#8](https://github.com/nutuxedo/DigitalIDSystem/issues/8))
-- [ ] Redo the README. ([#13](https://github.com/nutuxedo/DigitalIDSystem/issues/13))
+- [x] Redo the README. ([#13](https://github.com/nutuxedo/DigitalIDSystem/issues/13))
 - [x] Cleanup the COLUMN_ALIASES at sheets.py. ([#18](https://github.com/nutuxedo/DigitalIDSystem/issues/18))
 - [x] Address public testing feedback from [FEEDBACK_TESTS.md](./FEEDBACK_TESTS.md). ([#19](https://github.com/nutuxedo/DigitalIDSystem/issues/19))
 
@@ -83,5 +83,5 @@ Track this milestone on the [Kanban board](https://github.com/users/nutuxedo/pro
 - [ ] Audience integration (like an event ticket). ([#23](https://github.com/nutuxedo/DigitalIDSystem/issues/23))
 - [ ] Store less personal information in QR codes. (Opaque QRs) ([#11](https://github.com/nutuxedo/DigitalIDSystem/issues/11))
 - [ ] **Very low priority:** Choose a final software name from [SOFTWARE_NAME_IDEAS.md](./SOFTWARE_NAME_IDEAS.md). ([#20](https://github.com/nutuxedo/DigitalIDSystem/issues/20))
-- [ ] Start implementing automated tests with `pytest` [#17](https://github.com/nutuxedo/DigitalIDSystem/issues/17)
+- [x] Start implementing automated tests with `pytest` [#17](https://github.com/nutuxedo/DigitalIDSystem/issues/17)
 - [x] Make Google Sheets spreadsheet ID not an environment variable. [#26](https://github.com/nutuxedo/DigitalIDSystem/issues/26)
