@@ -95,19 +95,29 @@ python -m pip install -r requirements.txt
 5. Copy the spreadsheet ID from its URL:
    `https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit`.
 6. Install the Python dependencies as described above.
-7. Set `GOOGLE_SHEET_ID` to the spreadsheet ID.
+7. Copy `sheets_config.example.json` to `sheets_config.json`.
 
-   Linux/macOS:
+   - Linux/macOS:
 
-   ```bash
-   export GOOGLE_SHEET_ID="your-spreadsheet-id"
+     ```bash
+     cp sheets_config.example.json sheets_config.json
+     ```
+
+   - Windows (PowerShell):
+
+     ```powershell
+     Copy-Item sheets_config.example.json sheets_config.json
+     ```
+
+   Replace the placeholder in `sheets_config.json` with the spreadsheet ID:
+
+   ```json
+   {
+     "spreadsheet_id": "your-spreadsheet-id"
+   }
    ```
 
-   Windows (PowerShell):
-
-   ```powershell
-   $env:GOOGLE_SHEET_ID = "your-spreadsheet-id"
-   ```
+   `sheets_config.json` is ignored by Git; do not commit it.
 
 8. If the worksheet is not named `Form Responses 1`, set
    `GOOGLE_WORKSHEET_NAME` to its name before starting the app.
