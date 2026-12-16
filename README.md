@@ -51,7 +51,7 @@
 
 #### Online (Flask server)
 
-1. The Flask server starts with `verify_app.py` and hosts the verifier page.
+1. The Flask server starts with `backend/verify_app.py` and hosts the verifier page.
 2. The page can be opened at `https://127.0.0.1:5000` on the computer running the server.
 3. A phone on the same network can open `https://<computer-local-ip>:5000` to use the verifier.
 4. The page uses the device camera to scan the QR code.
@@ -97,13 +97,13 @@ python -m pip install -r requirements.txt
 6. Install the Python dependencies as described above.
 7. Copy `sheets_config.example.json` to `sheets_config.json`.
 
-   - Linux/macOS:
+   * Linux/macOS:
 
      ```bash
      cp sheets_config.example.json sheets_config.json
      ```
 
-   - Windows (PowerShell):
+   * Windows (PowerShell):
 
      ```powershell
      Copy-Item sheets_config.example.json sheets_config.json

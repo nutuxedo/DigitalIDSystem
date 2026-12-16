@@ -5,8 +5,8 @@ from datetime import date, timedelta
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-import verify_app
-from verify_qr import check_expiry, check_status, verify_payload
+from backend import verify_app
+from backend.verify_qr import check_expiry, check_status, verify_payload
 
 
 @pytest.fixture

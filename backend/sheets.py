@@ -119,7 +119,7 @@ def _load_spreadsheet_id(config_file=DEFAULT_SHEETS_CONFIG_FILE):
         ) from error
 
     if not isinstance(config, dict):
-        raise RuntimeError(
+        raise TypeError(
             f"Google Sheets config file '{config_path}' must contain a JSON object."
         )
 

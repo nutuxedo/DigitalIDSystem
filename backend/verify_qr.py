@@ -1,5 +1,5 @@
-# QR Verification-offline based
-# For phone server QR scanner, head to verify_app.py
+# QR Verification- CLI-offline
+# For phone QR scan, go to verify_app.py
 
 import base64
 import importlib

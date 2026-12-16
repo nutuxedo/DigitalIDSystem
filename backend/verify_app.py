@@ -1,24 +1,31 @@
-# Flask web app for QR verification
-# This code is heavily AI-assisted with GitHub Copilot
-# To edit the website, head to templates/index.html
-# Prototype only- final app might be native development (Kotlin/Java)
-# Run with: .venv/bin/python verify_app.py
-# Then open: https://127.0.0.1:5000 (current device)
-# Run this on a phone: https://<computer-local-ip>:5000
-# To find your computer IP address, run 'ipconfig' (Windows) / 'ip a' (Linux)
+# Flask webapp for QR verification
+# To edit website, head to frontend/templates/index.html
+# Prototype- final app might be native frontend (Kotlin/Java)
+# Run: .venv/bin/python verify_app.py
+# Open: https://127.0.0.1:5000 (current device)
+# Run on phone: https://<computer-local-ip>:5000
+# To find your IP address, run 'ipconfig' (Windows) / 'ip a' (Linux)
 
 import json
 from pathlib import Path
 
-# Flask creates the web app and handles browser requests.
+# creates webapp and handles requests.
 from flask import Flask, jsonify, render_template, request, send_from_directory
 
-from sheets import load_id_lists
+from backend.sheets import load_id_lists
 
-# Reuse the same verification checks as the command-line verifier.
-from verify_qr import check_expiry, load_public_key, verify_payload
+# reuse same verification checks as CLI verifier.
+from backend.verify_qr import check_expiry, load_public_key, verify_payload
 
-verify_app = Flask(__name__)
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+FRONTEND_DIR = PROJECT_ROOT / "frontend"
+
+verify_app = Flask(
+    __name__,
+    template_folder=str(FRONTEND_DIR / "templates"),
+    static_folder=str(FRONTEND_DIR / "static"),
+)
+
 verify_app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 
 
@@ -162,15 +169,15 @@ def verify():
 
 @verify_app.get("/html5-qrcode.min.js")
 def scanner_library():
-    # Serve the local QR scanner library to the verification page.
+    # serves the local QR scanner library to the verification page.
     return send_from_directory(
-        Path(__file__).parent / "static",
+        FRONTEND_DIR / "static",
         "html5-qrcode.min.js",
     )
 
 
 # launch the verifier
 if __name__ == "__main__":
-    # 0.0.0.0 allows another device on the same network to connect.
-    # HTTPS is needed for camera access on most phones.
+    # 0.0.0.0 allows another device on same network to connect.
+    # HTTPS is needed for camera access.
     verify_app.run(host="0.0.0.0", port=5000, debug=False, ssl_context="adhoc")

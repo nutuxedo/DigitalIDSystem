@@ -9,8 +9,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
-import qr_generator
-from sheets import load_id_lists
+from backend import qr_generator
+from backend.sheets import load_id_lists
 
 GENERATED_QR_PATH = Path("generated_qr_images")
 EXIT_TYPOS = {
@@ -235,7 +235,7 @@ def id_lookup():
 # Option 2
 def verify_qr_image():
     # Verify a saved QR image without starting the Flask server.
-    from verify_qr import (
+    from backend.verify_qr import (
         check_expiry,
         check_status,
         decode_qr_image,
@@ -280,7 +280,7 @@ def start_verifier():
             return
     except OSError:
         pass
-    cmd = [sys.executable, "verify_app.py"]
+    cmd = [sys.executable, "-m", "backend.verify_app"]
     try:
         if os.name == "nt":
             verifier_process = subprocess.Popen(
